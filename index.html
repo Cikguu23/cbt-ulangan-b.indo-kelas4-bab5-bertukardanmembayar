@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT Bahasa Indonesia - Bab 5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes coinSpin {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .float-animation-delay { animation: float 3s ease-in-out infinite 0.5s; }
+    .float-animation-delay2 { animation: float 3s ease-in-out infinite 1s; }
+    .coin-spin { animation: coinSpin 2s linear infinite; }
+    .slide-in { animation: slideIn 0.6s ease-out forwards; }
+    .pulse-animation { animation: pulse 2s ease-in-out infinite; }
+    .bounce-animation { animation: bounce 1s ease-in-out infinite; }
+    
+    .shimmer-gold {
+      background: linear-gradient(90deg, #f59e0b 0%, #fcd34d 25%, #f59e0b 50%, #fcd34d 75%, #f59e0b 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      transform: scale(1.02);
+    }
+    
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #f59e0b;
+    }
+    .option-btn.selected {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: white;
+      border-color: #ea580c;
+    }
+    .option-btn.correct {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-color: #059669;
+    }
+    .option-btn.wrong {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border-color: #dc2626;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #f97316 0%, #fbbf24 100%);
+    }
+    
+    .certificate {
+      background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 20%, #f59e0b 50%, #fcd34d 80%, #fef3c7 100%);
+      border: 8px solid #b45309;
+    }
+    
+    .certificate-inner {
+      border: 3px solid #92400e;
+    }
+    
+    @media print {
+      .no-print { display: none !important; }
+      .certificate-container { 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-emerald-900">
+  <div id="app" class="h-full overflow-auto"><!-- Welcome Screen -->
+   <div id="welcome-screen" class="min-h-full gradient-bg flex flex-col">
+    <div class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-hidden"><!-- Floating Money Elements -->
+     <div class="absolute top-10 left-10 text-6xl float-animation opacity-70">
+      💰
+     </div>
+     <div class="absolute top-20 right-16 text-5xl float-animation-delay opacity-70">
+      🪙
+     </div>
+     <div class="absolute bottom-32 left-20 text-4xl float-animation-delay2 opacity-70">
+      💵
+     </div>
+     <div class="absolute bottom-20 right-10 text-5xl float-animation opacity-70">
+      🏦
+     </div>
+     <div class="absolute top-40 left-1/4 text-3xl float-animation-delay opacity-60">
+      📊
+     </div>
+     <div class="absolute top-16 right-1/3 text-4xl float-animation-delay2 opacity-60">
+      📝
+     </div><!-- Main Content -->
+     <div class="text-center z-10 slide-in">
+      <div class="mb-6">
+       <div class="inline-block p-4 bg-orange-500 rounded-full mb-4 pulse-animation">
+        <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z" />
+        </svg>
+       </div>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">KISI-KISI ULANGAN</h1>
+      <h2 class="text-2xl md:text-3xl font-bold text-orange-300 mb-2">Bahasa Indonesia Bab 5</h2>
+      <div class="shimmer-gold text-white text-xl md:text-2xl font-semibold py-3 px-6 rounded-full inline-block mb-8">
+       "Bertukar dan Membayar"
+      </div><!-- Info Cards -->
+      <div class="flex flex-wrap justify-center gap-4 mb-8">
+       <div class="bg-white/20 backdrop-blur rounded-xl p-4 text-white">
+        <div class="text-3xl mb-2">
+         📝
+        </div>
+        <div class="font-semibold">
+         Teks Prosedur
+        </div>
+       </div>
+       <div class="bg-white/20 backdrop-blur rounded-xl p-4 text-white">
+        <div class="text-3xl mb-2">
+         💱
+        </div>
+        <div class="font-semibold">
+         Sistem Barter
+        </div>
+       </div>
+       <div class="bg-white/20 backdrop-blur rounded-xl p-4 text-white">
+        <div class="text-3xl mb-2">
+         📊
+        </div>
+        <div class="font-semibold">
+         Infografis
+        </div>
+       </div>
+      </div><button onclick="showLogin()" class="btn-primary text-white text-xl font-bold py-4 px-12 rounded-full shadow-2xl bounce-animation"> 🚀 MULAI BELAJAR </button>
+     </div>
+    </div><!-- Footer -->
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-1">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Login Screen -->
+   <div id="login-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="flex-1 flex items-center justify-center p-6">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md slide-in">
+      <div class="text-center mb-6">
+       <div class="inline-block p-3 bg-emerald-100 rounded-full mb-4">
+        <svg class="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+       </div>
+       <h2 class="text-2xl font-bold text-emerald-800">Login Siswa</h2>
+       <p class="text-gray-500">Masukkan data diri kamu</p>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)">
+       <div class="mb-4"><label for="nama-siswa" class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label> <input type="text" id="nama-siswa" required class="w-full px-4 py-3 border-2 border-emerald-200 rounded-xl focus:border-orange-400 focus:outline-none transition" placeholder="Masukkan nama lengkap">
+       </div>
+       <div class="mb-6"><label for="asal-sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Asal Sekolah</label> <input type="text" id="asal-sekolah" required class="w-full px-4 py-3 border-2 border-emerald-200 rounded-xl focus:border-orange-400 focus:outline-none transition" placeholder="Masukkan asal sekolah">
+       </div><button type="submit" class="w-full btn-primary text-white font-bold py-3 rounded-xl"> Masuk 🎯 </button>
+      </form><button onclick="showWelcome()" class="w-full mt-4 text-emerald-600 font-medium hover:text-orange-500 transition"> ← Kembali </button>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-2">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Home Screen -->
+   <div id="home-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4">
+     <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <div class="text-white">
+       <p class="text-sm opacity-80">Selamat datang,</p>
+       <p class="font-bold text-lg" id="display-nama">Siswa</p>
+      </div><button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition"> Keluar </button>
+     </div>
+    </div>
+    <div class="flex-1 p-6">
+     <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-white text-center mb-8" id="home-title">📚 Menu Utama</h2>
+      <div class="grid md:grid-cols-3 gap-6"><!-- Materi Card -->
+       <div class="bg-white rounded-2xl shadow-xl p-6 card-hover cursor-pointer" onclick="showMateri()">
+        <div class="text-center">
+         <div class="inline-block p-4 bg-emerald-100 rounded-full mb-4">
+          <svg class="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-emerald-800 mb-2">MATERI</h3>
+         <p class="text-gray-500 text-sm">Pelajari materi Bab 5</p>
+        </div>
+       </div><!-- Quiz Card -->
+       <div class="bg-white rounded-2xl shadow-xl p-6 card-hover cursor-pointer" onclick="startQuiz()">
+        <div class="text-center">
+         <div class="inline-block p-4 bg-orange-100 rounded-full mb-4">
+          <svg class="w-12 h-12 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-orange-600 mb-2">QUIZ</h3>
+         <p class="text-gray-500 text-sm">Uji pemahamanmu</p>
+        </div>
+       </div><!-- Peringkat Card -->
+       <div class="bg-white rounded-2xl shadow-xl p-6 card-hover cursor-pointer" onclick="showLeaderboard()">
+        <div class="text-center">
+         <div class="inline-block p-4 bg-yellow-100 rounded-full mb-4">
+          <svg class="w-12 h-12 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-yellow-600 mb-2">PERINGKAT</h3>
+         <p class="text-gray-500 text-sm">Lihat papan skor</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-3">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Materi Screen -->
+   <div id="materi-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4">
+     <div class="max-w-4xl mx-auto flex items-center"><button onclick="showHome()" class="text-white mr-4 hover:text-orange-300 transition">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-xl font-bold text-white">📚 Materi Pembelajaran</h2>
+     </div>
+    </div>
+    <div class="flex-1 p-6 overflow-auto">
+     <div class="max-w-4xl mx-auto space-y-6"><!-- Materi 1: Barter -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 slide-in">
+       <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center"><span class="bg-emerald-100 p-2 rounded-full mr-3">💱</span> Sistem Barter</h3>
+       <div class="text-gray-700 space-y-3">
+        <p><strong>Barter</strong> adalah sistem pertukaran barang dengan barang tanpa menggunakan uang.</p>
+        <p><strong>Kelemahan barter:</strong></p>
+        <ul class="list-disc list-inside ml-4 space-y-1">
+         <li>Sulit menemukan orang yang cocok untuk bertukar</li>
+         <li>Tidak ada ukuran nilai yang pasti</li>
+         <li>Barang sulit disimpan lama</li>
+        </ul>
+       </div>
+      </div><!-- Materi 2: Uang -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 slide-in" style="animation-delay: 0.1s">
+       <h3 class="text-xl font-bold text-orange-600 mb-4 flex items-center"><span class="bg-orange-100 p-2 rounded-full mr-3">💰</span> Uang sebagai Alat Tukar</h3>
+       <div class="text-gray-700 space-y-3">
+        <p><strong>Uang</strong> adalah alat tukar yang sah dan diterima semua orang.</p>
+        <p><strong>Keunggulan uang:</strong></p>
+        <ul class="list-disc list-inside ml-4 space-y-1">
+         <li>Mudah dibawa dan disimpan</li>
+         <li>Nilai jelas dan pasti</li>
+         <li>Diterima di mana saja</li>
+        </ul>
+        <p><strong>Penulisan uang yang benar:</strong> Rp5.000,00</p>
+       </div>
+      </div><!-- Materi 3: Teks Prosedur -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 slide-in" style="animation-delay: 0.2s">
+       <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center"><span class="bg-emerald-100 p-2 rounded-full mr-3">📝</span> Teks Prosedur</h3>
+       <div class="text-gray-700 space-y-3">
+        <p><strong>Teks prosedur</strong> adalah teks yang berisi langkah-langkah untuk mencapai tujuan.</p>
+        <p><strong>Ciri-ciri teks prosedur:</strong></p>
+        <ul class="list-disc list-inside ml-4 space-y-1">
+         <li>Menggunakan kata kerja aktif</li>
+         <li>Langkah-langkah jelas dan berurutan</li>
+         <li>Menggunakan kalimat perintah</li>
+        </ul>
+       </div>
+      </div><!-- Materi 4: Infografis -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 slide-in" style="animation-delay: 0.3s">
+       <h3 class="text-xl font-bold text-orange-600 mb-4 flex items-center"><span class="bg-orange-100 p-2 rounded-full mr-3">📊</span> Infografis</h3>
+       <div class="text-gray-700 space-y-3">
+        <p><strong>Infografis</strong> adalah penyajian informasi menggunakan gambar dan teks singkat.</p>
+        <p><strong>Ciri infografis yang baik:</strong></p>
+        <ul class="list-disc list-inside ml-4 space-y-1">
+         <li>Singkat dan padat</li>
+         <li>Mudah dipahami</li>
+         <li>Menggunakan gambar yang menarik</li>
+        </ul>
+       </div>
+      </div><!-- Materi 5: Menabung -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 slide-in" style="animation-delay: 0.4s">
+       <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center"><span class="bg-emerald-100 p-2 rounded-full mr-3">🏦</span> Menabung</h3>
+       <div class="text-gray-700 space-y-3">
+        <p><strong>Menabung</strong> adalah menyisihkan sebagian uang untuk disimpan.</p>
+        <p><strong>Manfaat menabung:</strong></p>
+        <ul class="list-disc list-inside ml-4 space-y-1">
+         <li>Belajar berhemat</li>
+         <li>Dana cadangan untuk keadaan darurat</li>
+         <li>Belajar mengatur keuangan</li>
+         <li>Hidup sederhana dan sabar</li>
+        </ul>
+        <p><strong>Tempat menabung yang aman:</strong> Bank</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-4">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Quiz Screen -->
+   <div id="quiz-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4">
+     <div class="max-w-4xl mx-auto">
+      <div class="flex justify-between items-center mb-2"><span class="text-white font-medium">Soal <span id="current-question">1</span>/22</span> <span class="text-orange-300 font-bold" id="quiz-score">Skor: 0</span>
+      </div>
+      <div class="bg-emerald-900/50 rounded-full h-3 overflow-hidden">
+       <div id="progress-bar" class="progress-bar h-full transition-all duration-300" style="width: 4%"></div>
+      </div>
+     </div>
+    </div>
+    <div class="flex-1 p-6 overflow-auto">
+     <div class="max-w-3xl mx-auto">
+      <div id="question-container" class="bg-white rounded-2xl shadow-xl p-6 slide-in">
+       <div id="question-text" class="text-lg font-medium text-gray-800 mb-6"></div>
+       <div id="options-container" class="space-y-3"></div>
+      </div>
+      <div class="mt-6 flex justify-between"><button id="prev-btn" onclick="prevQuestion()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-6 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed" disabled> ← Sebelumnya </button> <button id="next-btn" onclick="nextQuestion()" class="btn-primary text-white font-bold py-3 px-6 rounded-xl"> Selanjutnya → </button>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-5">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Result Screen -->
+   <div id="result-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="flex-1 p-6 flex items-center justify-center">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md text-center slide-in">
+      <div id="result-icon" class="text-6xl mb-4">
+       🎉
+      </div>
+      <h2 class="text-2xl font-bold text-emerald-800 mb-2">Quiz Selesai!</h2>
+      <p class="text-gray-500 mb-4" id="result-name">Nama Siswa</p>
+      <div class="bg-gradient-to-r from-emerald-100 to-orange-100 rounded-2xl p-6 mb-6">
+       <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-orange-500" id="final-score">
+        0
+       </div>
+       <p class="text-gray-600 mt-2">Poin</p>
+       <p class="text-sm text-gray-500 mt-1">Benar: <span id="correct-count">0</span>/25</p>
+      </div>
+      <div class="space-y-3"><button onclick="retryQuiz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition"> 🔄 Ulangi Quiz </button> <button onclick="showReview()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition"> 📖 Lihat Pembahasan </button> <button onclick="showCertificate()" class="w-full shimmer-gold text-white font-bold py-3 rounded-xl transition"> 🏆 Cetak Sertifikat </button> <button onclick="showHome()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 rounded-xl transition"> 🏠 Kembali ke Beranda </button>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-6">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Review Screen -->
+   <div id="review-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4">
+     <div class="max-w-4xl mx-auto flex items-center"><button onclick="showResult()" class="text-white mr-4 hover:text-orange-300 transition">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-xl font-bold text-white">📖 Pembahasan Soal</h2>
+     </div>
+    </div>
+    <div class="flex-1 p-6 overflow-auto">
+     <div id="review-container" class="max-w-3xl mx-auto space-y-4"></div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-7">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Leaderboard Screen -->
+   <div id="leaderboard-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4">
+     <div class="max-w-4xl mx-auto flex items-center"><button onclick="showHome()" class="text-white mr-4 hover:text-orange-300 transition">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-xl font-bold text-white">🏆 Papan Peringkat</h2>
+     </div>
+    </div>
+    <div class="flex-1 p-6 overflow-auto">
+     <div class="max-w-2xl mx-auto">
+      <div id="leaderboard-list" class="space-y-3">
+       <div class="text-center text-white py-8">
+        <div class="text-4xl mb-4">
+         📊
+        </div>
+        <p>Memuat data peringkat...</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium">
+     ✨ Kreator: <span id="footer-kreator-8">cikguujunid</span> ✨
+    </footer>
+   </div><!-- Certificate Screen -->
+   <div id="certificate-screen" class="min-h-full gradient-bg hidden flex-col">
+    <div class="bg-emerald-950/30 p-4 no-print">
+     <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center"><button onclick="showResult()" class="text-white mr-4 hover:text-orange-300 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg></button>
+       <h2 class="text-xl font-bold text-white">🏆 Sertifikat</h2>
+      </div><button onclick="printCertificate()" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition"> 🖨️ Cetak </button>
+     </div>
+    </div>
+    <div class="flex-1 p-6 flex items-center justify-center certificate-container">
+     <div class="certificate rounded-lg p-8 w-full max-w-3xl shadow-2xl">
+      <div class="certificate-inner bg-gradient-to-br from-amber-50 to-yellow-100 rounded-lg p-8 text-center">
+       <div class="text-6xl mb-4">
+        🏆
+       </div>
+       <h1 class="text-3xl font-bold text-amber-800 mb-2">SERTIFIKAT</h1>
+       <p class="text-amber-700 mb-6">Penghargaan Keberhasilan</p>
+       <div class="border-t-2 border-b-2 border-amber-400 py-6 my-6">
+        <p class="text-gray-600 mb-2">Diberikan kepada:</p>
+        <h2 class="text-2xl font-bold text-emerald-800 mb-2" id="cert-name">Nama Siswa</h2>
+        <p class="text-gray-600" id="cert-school">Asal Sekolah</p>
+       </div>
+       <p class="text-gray-700 mb-4">Telah berhasil menyelesaikan Quiz Bahasa Indonesia<br><strong>Bab 5: Bertukar dan Membayar</strong></p>
+       <div class="inline-block bg-gradient-to-r from-amber-400 to-yellow-500 text-white font-bold text-xl py-2 px-6 rounded-full mb-6">
+        Skor: <span id="cert-score">0</span> Poin
+       </div>
+       <div class="mt-6 pt-6 border-t border-amber-300">
+        <p class="text-gray-500 text-sm mb-4" id="cert-date">Tanggal</p>
+        <div class="inline-block">
+         <p class="font-bold text-amber-800" id="cert-kreator">cikguujunid</p>
+         <p class="text-sm text-gray-500">Kreator</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <footer class="bg-emerald-950/50 text-center py-4 text-orange-300 font-medium no-print">
+     ✨ Kreator: <span id="footer-kreator-9">cikguujunid</span> ✨
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      judul_quiz: "Kisi-Kisi Ulangan Bahasa Indonesia Bab 5",
+      nama_kreator: "cikguujunid"
+    };
+    
+    let config = { ...defaultConfig };
+    let currentUser = null;
+    let leaderboardData = [];
+    
+    // Quiz Data
+    const allQuestions = [
+      { id: 1, question: "Pak Deni membeli bola seharga seratus sebelas ribu rupiah. Harga tersebut jika ditulis dalam angka adalah …", options: ["Rp101.100,00", "Rp111.100,00", "Rp111.000,00", "Rp111.111,00"], answer: 2, explanation: "Seratus sebelas ribu = 111.000, ditulis dengan benar Rp111.000,00" },
+      { id: 2, question: "Teks prosedur adalah …", options: ["cerita fabel", "langkah-langkah untuk mencapai tujuan", "penjelasan tentang alat pembayaran", "sejarah uang"], answer: 1, explanation: "Teks prosedur adalah teks yang berisi langkah-langkah jelas untuk mencapai tujuan tertentu." },
+      { id: 3, question: "Pada cerita \"Ditukar dengan Apa?\", alat pembayaran pertama berupa batu tidak lagi digunakan karena …", options: ["batu mudah didapat", "warna batu tidak menarik", "batu berat dan ukurannya tidak sama", "batu mudah hilang"], answer: 2, explanation: "Batu tidak praktis karena berat dan ukurannya tidak konsisten, sehingga sulit sebagai alat tukar." },
+      { id: 4, question: "Benda yang digunakan sebagai alat tukar yang sah adalah …", options: ["uang", "koin", "emas", "kertas"], answer: 0, explanation: "Uang adalah alat tukar yang sah dan diakui oleh pemerintah sebagai media pertukaran." },
+      { id: 5, question: "Berikut yang bukan ciri teks prosedur adalah …", options: ["menggunakan kalimat tanya", "menggunakan kata kerja aktif", "berisi langkah-langkah jelas", "menggunakan kata perintah"], answer: 0, explanation: "Teks prosedur menggunakan kalimat perintah dan kata kerja aktif, bukan kalimat tanya." },
+      { id: 6, question: "Manfaat menabung adalah …", options: ["membuang uang", "melatih kesabaran dan memiliki dana cadangan", "membeli barang mahal", "tidak perlu menyimpan"], answer: 1, explanation: "Menabung bermanfaat untuk melatih kesabaran, memiliki dana cadangan, dan mengatur keuangan." },
+      { id: 7, question: "Tempat menabung yang aman adalah …", options: ["celengan", "bank", "sekolah", "rumah"], answer: 1, explanation: "Bank adalah lembaga keuangan resmi yang paling aman untuk menabung uang." },
+      { id: 8, question: "Barter adalah kegiatan …", options: ["menjual barang", "menukar barang dengan barang", "membeli dengan uang", "menyimpan barang"], answer: 1, explanation: "Barter adalah sistem pertukaran barang dengan barang tanpa menggunakan uang." },
+      { id: 9, question: "Salah satu kelemahan barter adalah …", options: ["barang mudah disimpan", "tidak perlu kesepakatan", "sulit menemukan kebutuhan yang sama", "sistemnya sama"], answer: 2, explanation: "Kelemahan barter adalah sulit menemukan orang yang memiliki barang yang kita butuhkan dan sebaliknya." },
+      { id: 10, question: "Contoh barter adalah …", options: ["membeli buku", "menabung di bank", "menukar beras dengan ikan", "membayar pajak"], answer: 2, explanation: "Menukar beras dengan ikan adalah contoh nyata dari sistem barter atau pertukaran barang." },
+      { id: 11, question: "Uang kertas mulai digunakan karena …", options: ["barter sulit dilakukan", "barang mudah rusak", "manusia ingin menyimpan kekayaan", "semua benar"], answer: 3, explanation: "Semua alasan tersebut benar: barter sulit, barang rusak, dan manusia perlu cara menyimpan kekayaan." },
+      { id: 12, question: "Uang kertas lebih praktis karena …", options: ["lebih cepat", "sulit disimpan", "nilainya jelas", "mudah rusak"], answer: 2, explanation: "Uang kertas praktis karena memiliki nilai yang jelas, pasti, dan diterima di mana-mana." },
+      { id: 13, question: "Penulisan nominal yang benar adalah …", options: ["Rp5.000,00", "Rp.5000", "Rp.5.000,-", "5.000 rupiah"], answer: 0, explanation: "Penulisan yang benar adalah Rp5.000,00 (Rp di depan, titik sebagai pemisah ribuan, dan koma dua nol di belakang)." },
+      { id: 14, question: "Rani membeli pensil Rp3.000,00 dan penghapus Rp2.000,00. Informasi utama kalimat tersebut adalah …", options: ["Rani suka belanja", "Rani membeli alat tulis", "harga barang", "tempat belanja"], answer: 1, explanation: "Informasi utama adalah tentang apa yang dibeli Rani, yaitu alat tulis (pensil dan penghapus)." },
+      { id: 15, question: "Ciri uang asli adalah …", options: ["licin", "kertas biasa", "ada tanda air", "tipis"], answer: 2, explanation: "Tanda air adalah ciri keamanan utama uang asli untuk mencegah pemalsuan." },
+      { id: 16, question: "Infografik menyajikan informasi dalam bentuk …", options: ["cerita panjang", "gambar dan teks singkat", "puisi", "dialog"], answer: 1, explanation: "Infografik adalah penyajian informasi menggunakan kombinasi gambar dan teks singkat yang menarik." },
+      { id: 17, question: "Agar mudah dipahami, infografik harus …", options: ["penuh tulisan", "gambar dan teks singkat", "istilah rumit", "panjang"], answer: 1, explanation: "Infografik yang baik harus singkat, padat, dan mudah dipahami dalam sekali pandang." },
+      { id: 18, question: "Penulisan Rp44.850,00 yang tepat adalah …", options: ["empat puluh ribu delapan ratus lima puluh rupiah", "empat puluh empat ribu delapan ratus lima puluh rupiah", "empat puluh empat ribu rupiah", "empat puluh empat ribu delapan ratus rupiah"], answer: 1, explanation: "Rp44.850,00 dibaca empat puluh empat ribu delapan ratus lima puluh rupiah." },
+      { id: 19, question: "\"Tuangkan air ke dalam gelas\" termasuk teks …", options: ["deskripsi", "argumentasi", "prosedur", "naratif"], answer: 2, explanation: "Kalimat perintah yang berisi langkah-langkah adalah ciri khas teks prosedur." },
+      { id: 20, question: "\"Minumlah obat 2x sehari satu sendok teh\" artinya …", options: ["dua hari sekali", "dua kali sehari satu sendok teh", "dua jam sekali satu sendok makan", "sampai sembuh"], answer: 1, explanation: "2x sehari berarti dilakukan dua kali dalam sehari, yaitu pagi dan sore/malam." },
+      { id: 21, question: "Menabung adalah kegiatan penting. Menabung berarti menyisihkan sebagian uang saku. Menabung memiliki banyak manfaat. Menabung membuat kita hemat, siap saat kebutuhan mendesak, mampu mengatur keuangan, hidup sederhana, dan sabar. Informasi pada bacaan tersebut adalah …", options: ["menabung membuat pelit", "menabung membuat boros", "menabung penting", "menabung bermanfaat"], answer: 3, explanation: "Bacaan menjelaskan berbagai manfaat menabung, sehingga informasi utamanya adalah menabung itu bermanfaat." },
+      { id: 22, question: "Bertukar Barang - Hewan-hewan di Hutan Kintamani saling bertukar barang (barter) di pasar. Mereka menukarkan barang yang dimiliki dengan barang yang diinginkan. Bebek ingin menukar sawi dengan wortel. Kijang memiliki banyak wortel, tetapi ia ingin sawi. Akhirnya, mereka saling menukar barang. Namun, tidak semua barter berjalan lancar. Burung ingin menukar jagung dengan kacang. Ia bertemu Beruang yang memiliki kacang. Beruang menolak karena sudah punya jagung di rumah. Akhirnya, mereka tidak mencapai kesepakatan. Cerita di atas termasuk fabel karena menceritakan …", options: ["adanya kejadian-kejadian yang ajaib", "berbagai kegiatan penghuni hutan di pasar", "hewan yang berperilaku seperti manusia", "cara hewan memperoleh makanannya"], answer: 2, explanation: "Fabel adalah cerita fiksi dengan tokoh hewan yang berperilaku, berbicara, dan berpikir seperti manusia." }
+    ];
+    
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let score = 0;
+    
+    // Data Handler for SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        leaderboardData = data.sort((a, b) => b.skor - a.skor);
+        renderLeaderboard();
+      }
+    };
+    
+    // Initialize SDKs
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            updateUI();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ["judul_quiz", cfg.judul_quiz || defaultConfig.judul_quiz],
+            ["nama_kreator", cfg.nama_kreator || defaultConfig.nama_kreator]
+          ])
+        });
+        config = { ...defaultConfig, ...window.elementSdk.config };
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+      
+      updateUI();
+    }
+    
+    function updateUI() {
+      const kreatorElements = document.querySelectorAll('[id^="footer-kreator"]');
+      kreatorElements.forEach(el => {
+        el.textContent = config.nama_kreator || defaultConfig.nama_kreator;
+      });
+      
+      document.getElementById('cert-kreator').textContent = config.nama_kreator || defaultConfig.nama_kreator;
+    }
+    
+    // Screen Navigation
+    function hideAllScreens() {
+      const screens = ['welcome-screen', 'login-screen', 'home-screen', 'materi-screen', 'quiz-screen', 'result-screen', 'review-screen', 'leaderboard-screen', 'certificate-screen'];
+      screens.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+        document.getElementById(id).classList.remove('flex');
+      });
+    }
+    
+    function showScreen(screenId) {
+      hideAllScreens();
+      document.getElementById(screenId).classList.remove('hidden');
+      document.getElementById(screenId).classList.add('flex');
+    }
+    
+    function showWelcome() { showScreen('welcome-screen'); }
+    function showLogin() { showScreen('login-screen'); }
+    function showHome() { showScreen('home-screen'); }
+    function showMateri() { showScreen('materi-screen'); }
+    function showResult() { showScreen('result-screen'); }
+    function showReview() { 
+      renderReview();
+      showScreen('review-screen'); 
+    }
+    function showLeaderboard() { 
+      showScreen('leaderboard-screen');
+      renderLeaderboard();
+    }
+    function showCertificate() {
+      document.getElementById('cert-name').textContent = currentUser.nama;
+      document.getElementById('cert-school').textContent = currentUser.sekolah;
+      document.getElementById('cert-score').textContent = score;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('id-ID', { 
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+      });
+      showScreen('certificate-screen');
+    }
+    
+    // Login Handler
+    function handleLogin(event) {
+      event.preventDefault();
+      const nama = document.getElementById('nama-siswa').value.trim();
+      const sekolah = document.getElementById('asal-sekolah').value.trim();
+      
+      if (nama && sekolah) {
+        currentUser = { nama, sekolah };
+        document.getElementById('display-nama').textContent = nama;
+        showHome();
+      }
+    }
+    
+    function logout() {
+      currentUser = null;
+      document.getElementById('nama-siswa').value = '';
+      document.getElementById('asal-sekolah').value = '';
+      showWelcome();
+    }
+    
+    // Quiz Functions
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+    
+    function startQuiz() {
+      // Shuffle questions
+      shuffledQuestions = shuffleArray(allQuestions).map(q => {
+        // Shuffle options for each question
+        const optionIndices = [0, 1, 2, 3];
+        const shuffledIndices = shuffleArray(optionIndices);
+        const shuffledOptions = shuffledIndices.map(i => q.options[i]);
+        const newAnswerIndex = shuffledIndices.indexOf(q.answer);
+        
+        return {
+          ...q,
+          options: shuffledOptions,
+          answer: newAnswerIndex,
+          originalOptions: q.options,
+          originalAnswer: q.answer
+        };
+      });
+      
+      currentQuestionIndex = 0;
+      userAnswers = new Array(22).fill(null);
+      score = 0;
+      
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+    
+    function renderQuestion() {
+      const q = shuffledQuestions[currentQuestionIndex];
+      document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+      document.getElementById('quiz-score').textContent = `Skor: ${score}`;
+      document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / 25) * 100}%`;
+      
+      document.getElementById('question-text').innerHTML = `<span class="text-orange-500 font-bold">${currentQuestionIndex + 1}.</span> ${q.question}`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      const labels = ['A', 'B', 'C', 'D'];
+      
+      optionsContainer.innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn w-full text-left p-4 border-2 border-gray-200 rounded-xl font-medium ${userAnswers[currentQuestionIndex] === idx ? 'selected' : ''}" 
+          onclick="selectAnswer(${idx})">
+          <span class="inline-block w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-center leading-8 mr-3 font-bold">${labels[idx]}</span>
+          ${opt}
+        </button>
+      `).join('');
+      
+      // Update navigation buttons
+      document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+      document.getElementById('next-btn').textContent = currentQuestionIndex === 21 ? 'Selesai ✓' : 'Selanjutnya →';
+    }
+    
+    function selectAnswer(idx) {
+      userAnswers[currentQuestionIndex] = idx;
+      renderQuestion();
+    }
+    
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+    
+    function nextQuestion() {
+      if (currentQuestionIndex < 21) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+    
+    async function finishQuiz() {
+      // Calculate score
+      score = 0;
+      let correctCount = 0;
+      
+      shuffledQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          score += (100 / 22);
+          correctCount++;
+        }
+      });
+      
+      score = Math.round(score);
+      
+      // Update result screen
+      document.getElementById('result-name').textContent = currentUser.nama;
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('correct-count').textContent = correctCount;
+      
+      // Set icon based on score
+      const icon = score >= 80 ? '🏆' : score >= 60 ? '🎉' : score >= 40 ? '👍' : '💪';
+      document.getElementById('result-icon').textContent = icon;
+      
+      // Save to leaderboard
+      if (window.dataSdk && leaderboardData.length < 999) {
+        const saveResult = await window.dataSdk.create({
+          nama_siswa: currentUser.nama,
+          asal_sekolah: currentUser.sekolah,
+          skor: score,
+          total_benar: correctCount,
+          waktu_selesai: new Date().toISOString(),
+          tanggal: new Date().toLocaleDateString('id-ID')
+        });
+        
+        if (!saveResult.isOk) {
+          console.error("Failed to save score");
+        }
+      }
+      
+      showResult();
+    }
+    
+    function retryQuiz() {
+      startQuiz();
+    }
+    
+    function renderReview() {
+      const container = document.getElementById('review-container');
+      const labels = ['A', 'B', 'C', 'D'];
+      
+      container.innerHTML = shuffledQuestions.map((q, idx) => {
+        const userAnswer = userAnswers[idx];
+        const isCorrect = userAnswer === q.answer;
+        
+        return `
+          <div class="bg-white rounded-xl p-4 shadow-lg slide-in" style="animation-delay: ${idx * 0.05}s">
+            <div class="flex items-start gap-3 mb-3">
+              <span class="text-2xl">${isCorrect ? '✅' : '❌'}</span>
+              <div>
+                <p class="font-medium text-gray-800"><span class="text-orange-500 font-bold">${idx + 1}.</span> ${q.question}</p>
+              </div>
+            </div>
+            
+            <div class="ml-10 space-y-2 mb-3">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = 'bg-gray-100';
+                if (optIdx === q.answer) btnClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                if (optIdx === userAnswer && !isCorrect) btnClass = 'bg-red-100 text-red-800 border-red-300';
+                
+                return `<div class="p-2 rounded-lg border ${btnClass}">
+                  <span class="font-bold">${labels[optIdx]}.</span> ${opt}
+                  ${optIdx === q.answer ? ' ✓' : ''}
+                  ${optIdx === userAnswer && !isCorrect ? ' (Jawabanmu)' : ''}
+                </div>`;
+              }).join('')}
+            </div>
+            
+            <div class="ml-10 p-3 bg-blue-50 rounded-lg border border-blue-200">
+              <p class="text-sm text-blue-800"><strong>💡 Pembahasan:</strong> ${q.explanation}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboard-list');
+      
+      if (leaderboardData.length === 0) {
+        container.innerHTML = `
+          <div class="text-center text-white py-8">
+            <div class="text-4xl mb-4">📊</div>
+            <p>Belum ada data peringkat</p>
+            <p class="text-sm opacity-70 mt-2">Selesaikan quiz untuk masuk peringkat!</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = leaderboardData.slice(0, 50).map((entry, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+        const bgClass = idx === 0 ? 'bg-gradient-to-r from-yellow-400 to-amber-500' : 
+                        idx === 1 ? 'bg-gradient-to-r from-gray-300 to-gray-400' :
+                        idx === 2 ? 'bg-gradient-to-r from-amber-600 to-amber-700' : 'bg-white';
+        const textClass = idx < 3 ? 'text-white' : 'text-gray-800';
+        
+        return `
+          <div class="${bgClass} rounded-xl p-4 shadow-lg slide-in flex items-center gap-4" style="animation-delay: ${idx * 0.05}s">
+            <div class="text-2xl font-bold ${idx < 3 ? '' : 'bg-emerald-100 w-10 h-10 rounded-full flex items-center justify-center text-emerald-800'}">${medal}</div>
+            <div class="flex-1">
+              <p class="font-bold ${textClass}">${entry.nama_siswa}</p>
+              <p class="text-sm ${idx < 3 ? 'text-white/80' : 'text-gray-500'}">${entry.asal_sekolah}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-lg ${textClass}">${entry.skor}</p>
+              <p class="text-xs ${idx < 3 ? 'text-white/80' : 'text-gray-500'}">Poin</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function printCertificate() {
+      window.print();
+    }
+    
+    // Initialize app
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca9ec2cc2ce7a47',t:'MTc3MDU0MTA3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
